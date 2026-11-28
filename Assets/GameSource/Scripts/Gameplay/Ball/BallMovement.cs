@@ -22,6 +22,13 @@ public class BallMovement : MonoBehaviour
 
     private bool _canMove = false;
     
+    private BallShadow ballShadow;
+
+    private void Start()
+    {
+        ballShadow = transform.GetComponent<BallShadow>();
+    }
+
     private void OnEnable()
     {
         InputManager.Instance.OnKeyInput += PressMove;
@@ -102,6 +109,8 @@ public class BallMovement : MonoBehaviour
         transform.position = new Vector3(finalPos.x, transform.position.y, finalPos.y);
         _isMoving = false; 
         
+        ballShadow.ShadowRaycast();
+        
         TryPostMove();
     }
 
@@ -113,6 +122,8 @@ public class BallMovement : MonoBehaviour
         StopAllCoroutines();
 
         transform.position =  initialPos;
+
+        StartCoroutine(ShadowCastCoroutine());
     }
     public void FreezeMovement()
     {
@@ -122,5 +133,11 @@ public class BallMovement : MonoBehaviour
     public void CanMove()
     {
         _canMove = true;
+    }
+    
+    private IEnumerator ShadowCastCoroutine()
+    {
+        yield return new WaitForSeconds(0.5f);
+        ballShadow.ShadowRaycast();
     }
 }

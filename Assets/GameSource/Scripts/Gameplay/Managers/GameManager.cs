@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        
+
         if (ballTransform != null)
             ballDeath = ballTransform.GetComponent<BallDeath>();
     }
@@ -42,7 +42,6 @@ public class GameManager : MonoBehaviour
         
         //Resetea posicion de bola y descongelo el movimiento
         ballDeath.Reset();
-        
     }
     public void PlayAgain()
     {
@@ -59,7 +58,7 @@ public class GameManager : MonoBehaviour
         GridManager.Instance.ResetGrids();
 
         //Empieza una nueva generacion
-        GridManager.Instance.StartGeneration();
+        GridManager.Instance.StartGeneration(); 
     }
 
     public void GameOver()

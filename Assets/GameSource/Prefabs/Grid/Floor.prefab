@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8971099513421121855}
   - component: {fileID: 3452226086518502078}
   - component: {fileID: 8332161559594882402}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Floor
   m_Icon: {fileID: 0}
@@ -126,3 +126,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Floor
   destroyParticle: {fileID: 5860391191230739087, guid: ac4ca97e41700644882b4858a14c9e34, type: 3}
+  shadow: {fileID: 0}

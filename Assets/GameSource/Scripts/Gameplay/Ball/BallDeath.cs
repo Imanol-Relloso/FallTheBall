@@ -8,6 +8,7 @@ public class BallDeath : MonoBehaviour
 {
     private BallMovement  ballMovement;
     private BallSpeed ballSpeed;
+    private BallShadow ballShadow;
     
     private Vector3 ballScale;
     private Collider coll;
@@ -35,6 +36,7 @@ public class BallDeath : MonoBehaviour
     {
         ballMovement = transform.GetComponent<BallMovement>();
         ballSpeed = transform.GetComponent<BallSpeed>();
+        ballShadow = transform.GetComponent<BallShadow>();
         ballScale = transform.localScale;
         coll = GetComponent<Collider>();
         rb = GetComponent<Rigidbody>();
@@ -51,6 +53,7 @@ public class BallDeath : MonoBehaviour
         coll.enabled = false;
         rb.useGravity = false;
         ballSpeed.SetSpeed(0);
+        ballShadow.DeleteShadow();
         
         //Animacion de muerte
         transform.DOScaleY(yScale, deathTime).SetEase(deathEase);
@@ -64,6 +67,8 @@ public class BallDeath : MonoBehaviour
         isInvulnerable = true;
         
         yield return new WaitForSeconds(InvulnerableTime);
+        
+        ballShadow.ShadowRaycast();
         
         isInvulnerable = false;
     }
